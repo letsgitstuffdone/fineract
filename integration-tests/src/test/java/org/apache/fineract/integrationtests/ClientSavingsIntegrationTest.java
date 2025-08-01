@@ -139,6 +139,36 @@ public class ClientSavingsIntegrationTest {
     }
 
     @Test
+    public void testSavingsAccountSearchFilteredByClientDOB()  {
+
+    String dob = "8 December 1990";
+    Integer clientId = ClientHelper.createClientWithDOB(this.requestSpec, this.responseSpec, dob);
+    Assertions.assertNotNull(clientId);
+
+    final Integer savingsProductId = 1;
+    Integer savingsAccountId = this.savingsAccountHelper.applyForSavingsApplication(clientId, savingsProductId, "individual");
+    Assertions.assertNotNull(savingsAccountId);
+    Integer totalFilteredRecords = this.savingsAccountHelper.readSavingApplicationEntry(12, 8);
+    Assertions.assertEquals(1, totalFilteredRecords);
+    }
+
+    @Test
+    public void testSavingsAccountSearchFilteredByClientDOBNoMatch()  {
+
+        String dob = "8 December 1990";
+        Integer clientId = ClientHelper.createClientWithDOB(this.requestSpec, this.responseSpec, dob);
+        Assertions.assertNotNull(clientId);
+
+        final Integer savingsProductId = 1;
+        Integer savingsAccountId = this.savingsAccountHelper.applyForSavingsApplication(clientId, savingsProductId, "individual");
+        Assertions.assertNotNull(savingsAccountId);
+        Integer totalFilteredRecords = this.savingsAccountHelper.readSavingApplicationEntry(1, 1);
+        Assertions.assertEquals(0, totalFilteredRecords);
+    }
+
+
+
+    @Test
     public void testSavingsLastTransactionAndRunningBalanceUpdate() {
         this.savingsAccountHelper = new SavingsAccountHelper(this.requestSpec, this.responseSpec);
 

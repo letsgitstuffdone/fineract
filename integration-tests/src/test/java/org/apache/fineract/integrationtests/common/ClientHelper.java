@@ -198,6 +198,11 @@ public class ClientHelper extends IntegrationTest {
         return Utils.performServerPost(requestSpec, responseSpec, CREATE_CLIENT_URL, getTestClientAsJSON(activationDate, officeId),
                 "clientId");
     }
+    public static Integer createClientWithDOB(final RequestSpecification requestSpec, final ResponseSpecification responseSpec, final String dateOfBirth) {
+        log.info("---------------------------------CREATING A CLIENT WITH DOB---------------------------------------------");
+        return Utils.performServerPost(requestSpec, responseSpec, CREATE_CLIENT_URL, getTestClientWithDOBAsJSON(dateOfBirth),
+                "clientId");
+    }
 
     public static PostClientsResponse createClient(final RequestSpecification requestSpec, final ResponseSpecification responseSpec,
             final String activationDate, final String officeId, final String externalId) {
@@ -355,6 +360,18 @@ public class ClientHelper extends IntegrationTest {
         log.info("TestClient Request :  {}", testClientAsJson);
         return testClientAsJson;
     }
+    public static String getTestClientWithDOBAsJSON(final String dateOfBirth) {
+        HashMap<String, Object> map = setInitialClientValues(DEFAULT_OFFICE_ID, LEGALFORM_ID_PERSON);
+        map.put("active", "true");
+        map.put("activationDate", DEFAULT_DATE);
+        map.put("dateOfBirth", dateOfBirth);
+        map.put("locale", CommonConstants.LOCALE);
+        map.put("dateFormat", CommonConstants.DATE_FORMAT);
+        final String testClientAsJson = GSON.toJson(map);
+        log.info("TestClient Request with DOB :  {}", testClientAsJson);
+        return testClientAsJson;
+    }
+
 
     public static String getTestClientAsJSONPending(final String submittedOnDate, final String officeId) {
         HashMap<String, Object> map = setInitialClientValues(officeId, LEGALFORM_ID_PERSON);

@@ -47,6 +47,9 @@ import org.junit.jupiter.api.Assertions;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import static org.apache.fineract.integrationtests.common.Utils.BIRTH_DAY_PARAM_NAME;
+import static org.apache.fineract.integrationtests.common.Utils.BIRTH_MONTH_PARAM_NAME;
+
 @SuppressWarnings({ "rawtypes" })
 public class SavingsAccountHelper {
 
@@ -154,6 +157,10 @@ public class SavingsAccountHelper {
                 .build(id.toString(), savingsProductID.toString(), accountType);
         return Utils.performServerPost(this.requestSpec, this.responseSpec, SAVINGS_ACCOUNT_URL + "?" + Utils.TENANT_IDENTIFIER,
                 savingsApplicationJSON, responseAttribute);
+    }
+
+    public Integer readSavingApplicationEntry(final Integer birthMonth, final Integer birthDay) {
+        return Utils.performServerGet(this.requestSpec, this.responseSpec, SAVINGS_ACCOUNT_URL + "?"+ BIRTH_MONTH_PARAM_NAME + "=" + birthMonth + "&" + BIRTH_DAY_PARAM_NAME + "=" +birthDay+ "&" + Utils.TENANT_IDENTIFIER, "totalFilteredRecords");
     }
 
     public HashMap updateSavingsAccount(final Integer id, final Integer savingsProductID, final Integer savingsId,
